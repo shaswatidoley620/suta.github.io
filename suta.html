@@ -1,0 +1,338 @@
+﻿html
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SUTA | The Thread of Heritage</title>
+    
+    <!-- Frameworks -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        suta: {
+                            cream: '#FDFBF7',
+                            sage: '#B2C2B2',
+                            gold: '#E3C58B',
+                            dark: '#1C1C1C'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+
+    <style type="text/tailwindcss">
+        @layer base {
+            body { @apply bg-suta-cream text-suta-dark font-sans leading-relaxed overflow-x-hidden; }
+            h1, h2, h3, h4 { @apply font-serif tracking-[0.2em] uppercase; }
+        }
+        .nav-link { @apply relative py-1 transition-colors hover:text-suta-sage text-[10px] font-bold tracking-widest uppercase; }
+        .nav-link::after {
+            content: '';
+            @apply absolute bottom-0 left-0 w-0 h-[0.5px] bg-suta-sage transition-all duration-300;
+        }
+        .nav-link:hover::after { @apply w-full; }
+        
+        .cart-drawer { transform: translateX(100%); transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
+        .cart-open .cart-drawer { transform: translateX(0); }
+        .cart-overlay { opacity: 0; pointer-events: none; transition: opacity 0.4s ease; }
+        .cart-open .cart-overlay { opacity: 1; pointer-events: auto; }
+    </style>
+</head>
+<body>
+
+
+    <!-- Header -->
+    <header class="fixed top-0 w-full z-50 bg-suta-cream/80 backdrop-blur-md border-b border-suta-sage/10 px-6 py-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <!-- Navigation Left -->
+            <nav class="hidden lg:flex space-x-8">
+                <button onclick="filterCat('Bookmarks')" class="nav-link">Bookmarks</button>
+                <button onclick="filterCat('Keychains')" class="nav-link">Keychains</button>
+                <button onclick="filterCat('Decor')" class="nav-link">Decor</button>
+            </nav>
+
+
+            <!-- Brand Logo -->
+            <a href="#" onclick="filterCat('All')" class="text-3xl md:text-4xl font-serif tracking-[0.4em] text-suta-dark">SUTA</a>
+
+
+            <!-- Navigation Right -->
+            <div class="flex items-center space-x-8">
+                <nav class="hidden lg:flex space-x-8">
+                    <button onclick="filterCat('Clothing')" class="nav-link">Clothing</button>
+                    <button onclick="filterCat('Custom')" class="nav-link">Custom</button>
+                </nav>
+                <button onclick="toggleCart()" class="relative group">
+                    <i data-lucide="shopping-bag" class="w-5 h-5 stroke-[1.5px] group-hover:text-suta-sage transition-colors"></i>
+                    <span id="cart-count" class="absolute -top-2 -right-2 bg-suta-gold text-white text-[8px] w-4 h-4 rounded-full flex items-center justify-center font-bold">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+
+    <!-- Hero Section -->
+    <section class="h-screen flex flex-col items-center justify-center text-center px-6">
+        <div class="max-w-4xl">
+            <h2 class="text-xs tracking-[0.6em] mb-6 text-suta-sage font-semibold uppercase animate-pulse">Handcrafted Heritage</h2>
+            <h1 class="text-4xl md:text-7xl mb-10 leading-tight">The Thread of <br><span class="italic font-normal lowercase tracking-normal font-serif">Heritage.</span></h1>
+            <a href="#gallery" class="inline-block px-12 py-4 border border-suta-sage text-suta-sage text-[10px] tracking-[0.4em] font-bold uppercase transition-all hover:bg-suta-sage hover:text-white">Shop The Collection</a>
+        </div>
+    </section>
+
+
+    <!-- Category Tiles -->
+    <section class="max-w-7xl mx-auto px-6 py-12">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div onclick="filterCat('Bookmarks')" class="group cursor-pointer relative aspect-[3/4] overflow-hidden border-[0.5px] border-suta-sage/30">
+                <img src="Sakurabookmark.jpg" class="w-full h-full object-cover grayscale-[20%] group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700">
+                <div class="absolute inset-0 bg-black/5 flex items-end p-4">
+                    <span class="text-white text-[10px] tracking-[0.2em] font-semibold uppercase">Bookmarks</span>
+                </div>
+            </div>
+            <div onclick="filterCat('Keychains')" class="group cursor-pointer relative aspect-[3/4] overflow-hidden border-[0.5px] border-suta-sage/30">
+                <img src="Evileyekeychain.jpg" class="w-full h-full object-cover grayscale-[20%] group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700">
+                <div class="absolute inset-0 bg-black/5 flex items-end p-4">
+                    <span class="text-white text-[10px] tracking-[0.2em] font-semibold uppercase">Keychains</span>
+                </div>
+            </div>
+            <div onclick="filterCat('Decor')" class="group cursor-pointer relative aspect-[3/4] overflow-hidden border-[0.5px] border-suta-sage/30">
+                <img src="Rosecoaster.jpg" class="w-full h-full object-cover grayscale-[20%] group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700">
+                <div class="absolute inset-0 bg-black/5 flex items-end p-4">
+                    <span class="text-white text-[10px] tracking-[0.2em] font-semibold uppercase">Decor</span>
+                </div>
+            </div>
+            <div onclick="filterCat('Clothing')" class="group cursor-pointer relative aspect-[3/4] overflow-hidden border-[0.5px] border-suta-sage/30">
+                <img src="Handbag.jpg" class="w-full h-full object-cover grayscale-[20%] group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700">
+                <div class="absolute inset-0 bg-black/5 flex items-end p-4">
+                    <span class="text-white text-[10px] tracking-[0.2em] font-semibold uppercase">Clothing</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Product Gallery -->
+    <section id="gallery" class="max-w-7xl mx-auto px-6 py-24">
+        <div class="flex flex-col items-center mb-16">
+            <h3 class="text-2xl mb-4" id="view-title">All Pieces</h3>
+            <div class="w-12 h-[1px] bg-suta-gold"></div>
+        </div>
+
+
+        <div id="product-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-20">
+            <!-- Products will be injected here by JS -->
+        </div>
+    </section>
+
+
+    <!-- Heritage Section -->
+    <section class="bg-[#F9F6F0] py-24 md:py-32 border-y border-suta-sage/10">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+                <div class="relative order-2 lg:order-1">
+                    <div class="border-[0.5px] border-suta-sage/40 p-4 bg-white shadow-sm">
+                        <img src="Teddybearkeychain.jpg" class="w-full h-[500px] object-cover">
+                    </div>
+                    <div class="absolute -bottom-10 -right-10 hidden md:block w-64 h-64 border-[0.5px] border-suta-sage/40 p-2 bg-white shadow-xl">
+                        <img src="Bearphotoframekeychain.jpg" class="w-full h-full object-cover">
+                    </div>
+                </div>
+                <div class="space-y-8 order-1 lg:order-2">
+                    <span class="text-suta-gold text-[10px] tracking-[0.5em] uppercase font-bold">The Assamese Thread</span>
+                    <h2 class="text-4xl md:text-5xl leading-tight italic font-normal capitalize">Grandmother's legacy, <br>Modern sustainable mission.</h2>
+                    <p class="text-stone-500 font-light text-lg">
+                        Born from the rhythmic clicks of grandmother's hooks in Assam, SUTA is a zero-waste crochet boutique. We transform heritage patterns into contemporary 'Emotion Pieces,' ensuring every thread serves a purpose and every design is protected.
+                    </p>
+                    <div class="flex items-center space-x-4 pt-6 italic text-suta-sage">
+                        <i data-lucide="leaf" class="w-5 h-5"></i>
+                        <span class="text-xs uppercase tracking-widest font-bold">Zero Waste Professional Brand</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Footer -->
+    <footer class="bg-suta-cream py-20 border-t border-suta-sage/10">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <h3 class="text-3xl tracking-[0.5em] mb-12">SUTA</h3>
+            <div class="flex justify-center space-x-12 mb-16 text-[10px] tracking-widest uppercase font-bold text-stone-400">
+                <a href="#" class="hover:text-suta-sage transition-colors">Instagram</a>
+                <a href="#" class="hover:text-suta-sage transition-colors">WhatsApp</a>
+                <a href="#" class="hover:text-suta-sage transition-colors">Sustainable Mission</a>
+            </div>
+            <div class="flex flex-col items-center">
+                <div class="flex items-center text-suta-gold mb-4">
+                    <i data-lucide="award" class="w-4 h-4 mr-2"></i>
+                    <span class="text-[10px] tracking-widest uppercase font-bold">Handcrafted in India</span>
+                </div>
+                <p class="text-[9px] tracking-[0.3em] uppercase text-stone-300 font-semibold">© 2024 SUTA Studio. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- Cart Sidebar -->
+    <div id="cart-overlay" onclick="toggleCart()" class="cart-overlay fixed inset-0 bg-stone-900/10 backdrop-blur-[2px] z-[60]"></div>
+    <div id="cart-drawer" class="cart-drawer fixed right-0 top-0 h-full w-full md:w-[450px] bg-suta-cream z-[70] shadow-2xl flex flex-col border-l border-suta-sage/20">
+        <div class="p-8 border-b border-suta-sage/10 flex justify-between items-center">
+            <h3 class="text-xl">Your Bag</h3>
+            <button onclick="toggleCart()" class="p-2 hover:rotate-90 transition-transform"><i data-lucide="x" class="w-5 h-5 stroke-1"></i></button>
+        </div>
+        <div id="cart-items" class="flex-1 overflow-y-auto p-8 space-y-8">
+            <!-- Cart Items JS -->
+            <p id="empty-msg" class="text-center text-stone-400 font-light mt-20 italic">Your bag is empty.</p>
+        </div>
+        <div class="p-8 border-t border-suta-sage/10 bg-white/50">
+            <div class="flex justify-between items-center mb-8">
+                <span class="text-[10px] tracking-widest font-bold uppercase text-stone-400">Subtotal</span>
+                <span id="cart-total" class="text-2xl font-serif text-suta-gold">₹0</span>
+            </div>
+            <button class="w-full py-5 bg-suta-dark text-white text-[10px] tracking-[0.3em] font-bold uppercase transition-all hover:bg-suta-sage">Checkout</button>
+        </div>
+    </div>
+
+
+    <script>
+        // Data mapped to your Finder names
+        const products = [
+            { id: 1, name: "Sakura Bookmark", price: 120, cat: "Bookmarks", img: "Sakurabookmark.jpg" },
+            { id: 2, name: "Dog with Heart", price: 120, cat: "Bookmarks", img: "Dogbookmark.jpg" },
+            { id: 3, name: "Rose Coaster", price: 250, cat: "Decor", img: "Rosecoaster.jpg" },
+            { id: 4, name: "Evil Eye Keychain", price: 199, cat: "Keychains", img: "Evileyekeychain.jpg" },
+            { id: 5, name: "Checkerboard Tote", price: 1899, cat: "Clothing", img: "Totebag.jpg" },
+            { id: 6, name: "Navy Handbag", price: 2399, cat: "Clothing", img: "Handbag.jpg" },
+            { id: 7, name: "Teddy Bear Charm", price: 399, cat: "Keychains", img: "Teddybearkeychain.jpg" },
+            { id: 8, name: "Baby Duck Keychain", price: 349, cat: "Keychains", img: "Babyduckkeychain.jpg" },
+            { id: 9, name: "Baby Penguin Keychain", price: 249, cat: "Keychains", img: "Babypenguinkeychain.jpg" },
+            { id: 10, name: "Baby Mushroom Keychain", price: 149, cat: "Keychains", img: "Babymushroomkeychain.jpg" },
+            { id: 11, name: "Bear & Bee Duo", price: 499, cat: "Keychains", img: "Bearandbeekeychain.jpg" },
+            { id: 12, name: "Bear Photo Frame", price: 299, cat: "Decor", img: "Bearphotoframekeychain.jpg" },
+            { id: 13, name: "Luxe Scrunchie", price: 199, cat: "Clothing", img: "Hairscrunchie.jpg" },
+            { id: 14, name: "Lily Phone Charm", price: 199, cat: "Keychains", img: "Lilyphonecharm.jpg" },
+            { id: 15, name: "Bespoke Lipbalm Holder", price: 149, cat: "Clothing", img: "Lipbalmholder.jpg" }
+        ];
+
+
+        let cart = [];
+
+
+        function renderProducts(filter = 'All') {
+            const grid = document.getElementById('product-grid');
+            const title = document.getElementById('view-title');
+            grid.innerHTML = '';
+            title.innerText = filter === 'All' ? 'All Pieces' : filter;
+            
+            const filtered = filter === 'All' ? products : products.filter(p => p.cat === filter);
+            
+            filtered.forEach(p => {
+                grid.innerHTML += `
+                    <div class="group">
+                        <div class="relative aspect-[4/5] overflow-hidden bg-stone-100 mb-6 border-[0.5px] border-suta-sage/20">
+                            <!-- encodeURIComponent handles the spaces in filenames -->
+                            <img src="${encodeURIComponent(p.img)}" alt="${p.name}" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110">
+                            <div class="absolute top-4 left-4 bg-white/95 px-3 py-1.5 text-[8px] tracking-[0.2em] font-bold uppercase text-suta-gold border border-suta-gold/30">
+                                Sustainable Heritage
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h4 class="text-sm tracking-widest font-semibold uppercase group-hover:text-suta-sage transition-colors">${p.name}</h4>
+                                <p class="text-[9px] text-stone-400 uppercase tracking-widest mt-1">${p.cat}</p>
+                            </div>
+                            <span class="font-serif text-lg text-suta-dark">₹${p.price}</span>
+                        </div>
+                        <button onclick="addToCart(${p.id})" class="w-full mt-6 py-4 border border-suta-sage/30 text-suta-sage text-[9px] tracking-[0.3em] font-bold uppercase hover:bg-suta-sage hover:text-white transition-all">
+                            Add to Bag
+                        </button>
+                    </div>
+                `;
+            });
+        }
+
+
+        function toggleCart() {
+            document.body.classList.toggle('cart-open');
+        }
+
+
+        function filterCat(cat) {
+            renderProducts(cat);
+            const gallery = document.getElementById('gallery');
+            gallery.scrollIntoView({ behavior: 'smooth' });
+        }
+
+
+        function addToCart(id) {
+            const product = products.find(p => p.id === id);
+            cart.push(product);
+            updateCart();
+            toggleCart();
+        }
+
+
+        function updateCart() {
+            const container = document.getElementById('cart-items');
+            const totalEl = document.getElementById('cart-total');
+            const countEl = document.getElementById('cart-count');
+            const emptyMsg = document.getElementById('empty-msg');
+
+
+            countEl.innerText = cart.length;
+            
+            if (cart.length === 0) {
+                emptyMsg.style.display = 'block';
+                container.innerHTML = '';
+            } else {
+                emptyMsg.style.display = 'none';
+                container.innerHTML = cart.map((item, index) => `
+                    <div class="flex space-x-6 items-center border-b border-suta-sage/10 pb-6">
+                        <img src="${encodeURIComponent(item.img)}" class="w-20 h-24 object-cover border border-suta-sage/10">
+                        <div class="flex-1">
+                            <h4 class="text-[10px] tracking-widest font-bold uppercase">${item.name}</h4>
+                            <p class="font-serif text-suta-gold mt-1">₹${item.price}</p>
+                        </div>
+                        <button onclick="removeFromCart(${index})" class="text-stone-300 hover:text-suta-dark transition-colors">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                `).join('');
+                lucide.createIcons();
+            }
+            const total = cart.reduce((sum, item) => sum + item.price, 0);
+            totalEl.innerText = `₹${total}`;
+        }
+
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCart();
+        }
+
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
